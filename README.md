@@ -16,7 +16,7 @@ Or register it once (Manage Jenkins → Global Pipeline Libraries → name `ci-j
 
 Needs a Docker-capable agent and a Multibranch job for the PR-only stages. Set `AP_SCRIPTS` (job or global env) to point every step at a fork of ci-scripts.
 
-Images for the languages added with ci-scripts v0.4.0 (each runs setup and check in the `Test` workflow):
+Images for the languages added with ci-scripts v0.4.0, and PHP (each runs setup and check in the `Test` workflow):
 
 | Language | Image |
 |----------|-------|
@@ -24,6 +24,7 @@ Images for the languages added with ci-scripts v0.4.0 (each runs setup and check
 | `elixir` | `elixir:1.18` |
 | `swift` | `swift:6.0` (no curl: build a derived image that installs it, the steps fetch scripts with curl) |
 | `scala` | `sbtscala/scala-sbt:eclipse-temurin-17.0.13_11_1.10.5_3.5.2` |
+| `php` | `composer:2` (newest PHP, 8.6) or `php:<version>-cli` for the version in `.php-version` / composer.json (setup installs Composer, git and unzip) |
 
 | Step | Does |
 |------|------|
