@@ -5,11 +5,11 @@ def call(Map args = [:]) {
         stages {
             stage('Setup') { steps { apSetup(language: args.language) } }
             stage('Check') { steps { apCheck(language: args.language) } }
-            stage('Commits') {
+            stage('conventional-commit') {
                 when { changeRequest() }
                 steps { apConventionalCommit() }
             }
-            stage('Git-flow') {
+            stage('gitflow') {
                 when { changeRequest() }
                 steps { apGitflow() }
             }

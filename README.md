@@ -33,7 +33,11 @@ Images for the languages added with ci-scripts v0.4.0, and PHP (each runs setup 
 | `apConventionalCommit(base:)` | Conventional Commits on the change range |
 | `apGitflow(head:, base:)` | branch name and merge target follow git-flow |
 | `apRelease(tag:, files:, branch:)` | version bump from tag |
-| `apPipeline(image:, language:)` | declarative pipeline: setup → check → commits → git-flow (PRs) |
+| `apPipeline(image:, language:)` | declarative pipeline: setup → check → `conventional-commit` → `gitflow` (PRs) |
+
+## Check names the platform requires
+
+The platform requires the checks `gitflow` and `conventional-commit` on pull requests into `main`, `master` and `develop`. `apPipeline` names its pull request stages exactly that; a Jenkinsfile of your own keeps the same stage names around `apGitflow()` and `apConventionalCommit()`.
 
 ## Deploy jobs the platform starts
 
