@@ -9,22 +9,29 @@ library identifier: 'ci-jenkins@v1',
         retriever: modernSCM([$class: 'GitSCMSource',
                               remote: 'https://github.com/actionplatform/ci-jenkins.git'])
 
-apPipeline(image: 'python:3.12')
+apPipeline(image: 'python:3.14')
 ```
 
 Or register it once (Manage Jenkins → Global Pipeline Libraries → name `ci-jenkins`, this repo, default version `v1`) and use `@Library('ci-jenkins@v1') _`.
 
 Needs a Docker-capable agent and a Multibranch job for the PR-only stages. Set `AP_SCRIPTS` (job or global env) to point every step at a fork of ci-scripts.
 
-Images for the languages added with ci-scripts v0.4.0, and PHP (each runs setup and check in the `Test` workflow):
+Images per language (each runs setup and check in the `Test` workflow):
 
 | Language | Image |
 |----------|-------|
-| `csharp` | `mcr.microsoft.com/dotnet/sdk:9.0` |
-| `elixir` | `elixir:1.18` |
-| `swift` | `swift:6.0` (no curl: build a derived image that installs it, the steps fetch scripts with curl) |
-| `scala` | `sbtscala/scala-sbt:eclipse-temurin-17.0.13_11_1.10.5_3.5.2` |
+| `python` | `python:3.14` |
+| `node` | `node:26` |
+| `go` | `golang:1.27` |
 | `php` | `composer:2` (newest PHP, 8.6) or `php:<version>-cli` for the version in `.php-version` / composer.json (setup installs Composer, git and unzip) |
+| `java` | `maven:3-eclipse-temurin-25`; Gradle builds `gradle:9-jdk25` |
+| `kotlin` | `gradle:9-jdk25`; Maven builds `maven:3-eclipse-temurin-25` |
+| `rust` | `rust:1` |
+| `ruby` | `ruby:4.0` |
+| `csharp` | `mcr.microsoft.com/dotnet/sdk:10.0` |
+| `elixir` | `elixir:1.20` |
+| `swift` | `swift:6.4` (no curl; build a derived image that installs it, the steps fetch scripts with curl) |
+| `scala` | `sbtscala/scala-sbt:eclipse-temurin-25.0.5_8_1.13.1_3.10.1` |
 
 | Step | Does |
 |------|------|
