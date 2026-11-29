@@ -40,7 +40,19 @@ Images per language (each runs setup and check in the `Test` workflow):
 | `apConventionalCommit(base:)` | Conventional Commits on the change range |
 | `apGitflow(head:, base:)` | branch name and merge target follow git-flow |
 | `apRelease(tag:, files:, branch:)` | version bump from tag |
+| `apPublish(version:, registry:, language:)` | build + publish a library for the registry (defaults: `AP_VERSION`, `AP_REGISTRY` job parameters) |
 | `apPipeline(image:, language:)` | declarative pipeline: setup → check → `conventional-commit` → `gitflow` (PRs) |
+
+## Publish
+
+`apPublish` runs ci-scripts `publish.sh` after `apSetup`. Credentials come from the job environment, usually `withCredentials`: `PYPI_TOKEN`, `NODE_AUTH_TOKEN`, `CARGO_REGISTRY_TOKEN`, `GEM_HOST_API_KEY`, `NUGET_API_KEY`, `HEX_API_KEY`, the sbt-ci-release `SONATYPE_*` / `PGP_*`, or the build's own Maven / Gradle settings. Swift has no registry; go and php need no upload.
+
+```groovy
+withCredentials([string(credentialsId: 'pypi-token', variable: 'PYPI_TOKEN')]) {
+    apSetup()
+    apPublish(version: params.AP_VERSION, registry: params.AP_REGISTRY)
+}
+```
 
 ## Check names the platform requires
 
