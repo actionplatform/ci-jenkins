@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.0 — 2026-12-28
+
+### Features
+- accept the project type in apCheck and apPipeline (#28) (#29)
+
 ## v1.2.1 — 2026-12-20
 
 ### Docs
