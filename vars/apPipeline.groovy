@@ -4,7 +4,7 @@ def call(Map args = [:]) {
         agent { docker { image args.image ?: 'python:3.14' } }
         stages {
             stage('Setup') { steps { apSetup(language: args.language) } }
-            stage('Check') { steps { apCheck(language: args.language) } }
+            stage('Check') { steps { apCheck(language: args.language, type: args.type) } }
             stage('conventional-commit') {
                 when { changeRequest() }
                 steps { apConventionalCommit() }
